@@ -56,7 +56,18 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold-l);outline-off
 
 /* Estados institucionales */
 html[data-state=upcoming] [data-only=live],
-html:not([data-state=upcoming]) [data-only=upcoming]{display:none!important}
+html[data-state=ended] [data-only=live],
+html:not([data-state=upcoming]) [data-only=upcoming],
+html:not([data-state=ended]) [data-only=ended]{display:none!important}
+html[data-state=ended] .event-box,
+html[data-state=ended] .map-cta{display:none!important}
+html[data-state=live] .honor{display:none!important}
+/* En vivo: el cronograma sube justo debajo del cartel "Evento en transcurso" */
+html[data-state=live] .container{display:flex;flex-direction:column}
+html[data-state=live] .container>*{order:3}
+html[data-state=live] .container>.intro{order:0}
+html[data-state=live] .container>.live{order:1}
+html[data-state=live] .container>.crono{order:2}
 
 /* Superficies de cristal institucional (Glassmorphism) */
 .glass{
@@ -166,14 +177,66 @@ html:not([data-state=upcoming]) [data-only=upcoming]{display:none!important}
 .badge:empty{display: none}
 .badge[data-s=pending]{color: var(--mute); background: rgba(148,163,184,0.12)}
 .badge[data-s=active]{color: var(--ok); background: rgba(52,211,153,0.14)}
-.badge[data-s=done]{color: #94a3b8; background: rgba(100,116,139,0.12)}
+.badge[data-s=done]{color: var(--gold-l); background: rgba(212,175,55,0.12)}
 
-/* Modo Fiesta en vivo */
-.live{padding: 16px; margin: 18px 0; border: 2px solid var(--gold); box-shadow: 0 0 25px rgba(212,175,55,0.25)}
-.live-title{margin-bottom: 4px; font: 700 15px/1.4 var(--serif); color: #fff}
-.live-sub{display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 11.5px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ok)}
-.dot{width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); animation: blink 1.4s infinite}
-@keyframes blink{50%{opacity: 0.35}}
+/* En vivo: diseño elegante */
+.live{
+  position: relative; margin: 18px 0 22px; padding: 30px 22px 24px; border-color: rgba(212,175,55,0.5);
+  box-shadow: 0 0 40px rgba(212,175,55,0.16), 0 12px 30px rgba(0,0,0,0.5);
+  background: linear-gradient(180deg, rgba(16,38,66,0.8), rgba(6,14,24,0.85));
+  animation: fadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.live::after{
+  content: ""; position: absolute; inset: 7px; border: 1px solid rgba(212,175,55,0.3); border-radius: 13px; pointer-events: none;
+}
+.live > *{position: relative; z-index: 1}
+.live-kicker{display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 11px/1.4 'Montserrat', sans-serif; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-l)}
+.dot{width: 6px; height: 6px; border-radius: 50%; background: var(--gold-l); box-shadow: 0 0 10px var(--gold-l); animation: blink 1.6s infinite}
+@keyframes blink{50%{opacity: 0.3}}
+.live-title{
+  margin: 14px 0 6px; font: 700 clamp(22px, 7vw, 27px)/1.25 var(--serif); letter-spacing: 2px; text-wrap: balance;
+  background: linear-gradient(135deg, #fff 20%, var(--gold-l) 65%, var(--gold) 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.live-sub{font: 500 12px/1.4 'Montserrat', sans-serif; letter-spacing: 2px; text-transform: uppercase; color: var(--mute)}
+.live-rule{display: flex; align-items: center; gap: 10px; margin: 16px 0; color: var(--gold); font-size: 9px}
+.live-rule::before,.live-rule::after{content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(212,175,55,0.6))}
+.live-rule::after{transform: scaleX(-1)}
+.now-label{font: 600 10.5px/1.2 'Montserrat', sans-serif; letter-spacing: 3px; text-transform: uppercase; color: var(--gold)}
+.now-title{margin: 8px 0 6px; font: 600 clamp(18px, 5.6vw, 21px)/1.35 var(--serif); letter-spacing: 1px; color: #fff; text-wrap: balance}
+.now-next{min-height: 1.5em; font-size: 12.5px; color: var(--mute)}
+.progress{height: 4px; margin: 20px 0 8px; border-radius: 4px; background: rgba(212,175,55,0.15); overflow: hidden}
+.progress-bar{display: block; height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, var(--gold-dark), var(--gold-l)); box-shadow: 0 0 10px rgba(243,213,123,0.6); transition: width 1s linear}
+.progress-scale{display: flex; justify-content: space-between; font: 600 10.5px/1 var(--serif); letter-spacing: 1px; color: var(--gold)}
+
+/* Cierre del evento */
+.finale{
+  position: relative; overflow: hidden; margin: 18px 0 24px; padding: 28px 20px 24px;
+  border: 2px solid var(--gold); box-shadow: 0 0 35px rgba(212,175,55,0.3);
+  animation: fadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.finale::before{
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at 50% 0, rgba(243,213,123,0.2), transparent 65%);
+}
+.finale > *{position: relative}
+.finale-orn{font-size: 13px; letter-spacing: 6px; color: var(--gold); opacity: 0.85}
+.finale-kicker{margin: 10px 0 12px; font: 600 11px/1.4 var(--serif); letter-spacing: 3px; text-transform: uppercase; color: var(--mute)}
+.finale-title{
+  font: 700 clamp(22px, 7vw, 27px)/1.25 var(--serif); letter-spacing: 1px; text-wrap: balance;
+  background: linear-gradient(135deg, #fff 20%, var(--gold-l) 70%, var(--gold) 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.finale-num{
+  margin: 12px 0 6px; font: 800 84px/1 var(--serif); letter-spacing: 4px;
+  background: linear-gradient(110deg, var(--gold-dark) 20%, var(--gold-l) 45%, #fff 50%, var(--gold-l) 55%, var(--gold-dark) 80%);
+  background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite; filter: drop-shadow(0 4px 16px rgba(212,175,55,0.35));
+}
+@keyframes shimmer{to{background-position: -250% 0}}
+.finale-text{margin-bottom: 14px; font: 500 16px/1.6 'Montserrat', system-ui, sans-serif; color: #fff}
+.finale-meta{margin-bottom: 20px; font-size: 12.5px; font-weight: 600; letter-spacing: 1px; color: var(--gold-l)}
+.finale .btn{margin-bottom: 0}
 
 /* Diálogo Modal de Cierre */
 dialog{
@@ -187,7 +250,7 @@ dialog[open]{animation: fadeInModal 0.5s ease-out}
 @keyframes fadeInModal{from{opacity:0;transform:scale(0.96)}to{opacity:1;transform:none}}
 .dlg-body{padding: 26px 20px}
 .modal-title{margin-bottom: 12px; font: 700 17px/1.3 var(--serif); letter-spacing: 1px; color: var(--gold-l)}
-.modal-text{margin-bottom: 18px; font: italic 14px/1.6 'Playfair Display', Georgia, serif; color: var(--txt)}
+.modal-text{margin-bottom: 20px; font: 500 17px/1.65 'Montserrat', system-ui, sans-serif; color: #fff}
 .modal-close{width: auto; display: inline-block; padding: 10px 22px; margin: 0; font-size: 12.5px}
 
 /* Citas y Créditos */
@@ -231,9 +294,29 @@ dialog[open]{animation: fadeInModal 0.5s ease-out}
   </header>
 
   <!-- Estado en Vivo -->
-  <section class="live glass" data-only="live" aria-live="polite">
-    <p class="live-title" id="live-title">🥂 ¡LA FIESTA ESTÁ EN MARCHA AHORA MISMO! ✨</p>
-    <p class="live-sub" id="live-sub"><span class="dot"></span>Evento en transcurso<span class="dot"></span></p>
+  <section class="live glass" data-only="live" aria-labelledby="live-title">
+    <p class="live-kicker"><span class="dot"></span>En este momento<span class="dot"></span></p>
+    <h2 class="live-title" id="live-title">La noche ha comenzado</h2>
+    <p class="live-sub">Promoción 224 · Anexo Río Cuarto</p>
+    <p class="live-rule" aria-hidden="true">◆</p>
+    <div aria-live="polite">
+      <p class="now-label">Ahora</p>
+      <p class="now-title" id="now-title">&nbsp;</p>
+      <p class="now-next" id="now-next"></p>
+    </div>
+    <div class="progress" role="progressbar" id="night-progress" aria-label="Avance de la noche" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="progress-bar" id="progress-bar"></span></div>
+    <div class="progress-scale" aria-hidden="true"><span>20:00</span><span>06:00</span></div>
+  </section>
+
+  <!-- Cierre del evento -->
+  <section class="finale glass" data-only="ended" aria-labelledby="finale-title">
+    <p class="finale-orn" aria-hidden="true">✦ ✦ ✦</p>
+    <p class="finale-kicker">Noche de Egreso concluida</p>
+    <h2 class="finale-title" id="finale-title">Gracias por hacer historia</h2>
+    <p class="finale-num" aria-hidden="true">224</p>
+    <p class="finale-text">Una noche para no olvidar, compartida con quienes hicieron posible esta Promoción.</p>
+    <p class="finale-meta">14 · 11 · 2026 &nbsp;—&nbsp; Quinta Colegio de Abogados</p>
+    <button class="btn btn-gold" id="replay" type="button"><span aria-hidden="true">✨</span> Ver mensaje de cierre</button>
   </section>
 
   <!-- Cuenta Regresiva -->
@@ -257,7 +340,7 @@ dialog[open]{animation: fadeInModal 0.5s ease-out}
   </section>
 
   <!-- Botón Google Maps -->
-  <div class="reveal">
+  <div class="reveal map-cta">
     <a class="btn btn-gold" href="https://maps.app.goo.gl/n3C1s9eJcV7gqZJSA" target="_blank" rel="noopener noreferrer">
       <span aria-hidden="true">📍</span> Cómo llegar al lugar
       <span class="sr-only"> (se abre en Google Maps, en una pestaña nueva)</span>
@@ -278,7 +361,7 @@ dialog[open]{animation: fadeInModal 0.5s ease-out}
   </section>
 
   <!-- Promoción / Aspirantes -->
-  <section aria-labelledby="promocion">
+  <section class="honor" aria-labelledby="promocion">
     <h2 class="divider reveal" id="promocion">Promoción 224</h2>
     <div class="info-box glass reveal">
       <p class="info-box-title"><span aria-hidden="true">🎖️</span> Honor y Vocación</p>
@@ -296,8 +379,8 @@ dialog[open]{animation: fadeInModal 0.5s ease-out}
   </section>
 
   <!-- Cronograma -->
-  <section aria-labelledby="crono">
-    <h2 class="divider reveal" id="crono">Cronograma<span data-only="live">&nbsp;en vivo</span></h2>
+  <section class="crono" aria-labelledby="crono">
+    <h2 class="divider reveal" id="crono"><span data-only="upcoming">Cronograma</span><span data-only="live">Cronograma en vivo</span><span data-only="ended">Así fue la noche</span></h2>
     <div class="info-box glass reveal">
       <ol class="timeline" id="schedule">
         <li><time datetime="2026-11-14T20:00-03:00">20:00 hs</time><span class="d">Recepción e ingreso de invitados</span><span class="badge"></span></li>
@@ -409,12 +492,34 @@ function enter(next) {
     loadConfetti().then(() => confetti({ particleCount: 120, spread: 90, origin: { y: .6 }, colors: ['#f3d57b', '#d4af37', '#34d399', '#ffffff', '#60a5fa'] })).catch(() => {});
   }
   if (next === 'ended') {
-    $('#live-title').textContent = '✨ NOCHE DE EGRESO CONCLUIDA ✨';
-    $('#live-sub').textContent = 'Promoción 224';
+    if (!reduceMotion.matches) {
+      const gold = ['#f3d57b', '#d4af37', '#997a15', '#ffffff'];
+      loadConfetti().then(() => {
+        const shot = (x, angle) => confetti({ particleCount: 70, angle, spread: 65, startVelocity: 48, origin: { x, y: .85 }, colors: gold, ticks: 220 });
+        shot(0.05, 60); shot(0.95, 120);
+        setTimeout(() => { shot(0.1, 70); shot(0.9, 110); }, 700);
+        setTimeout(() => confetti({ particleCount: 90, spread: 100, origin: { y: .4 }, colors: gold, gravity: .6, ticks: 260 }), 1400);
+      }).catch(() => {});
+    }
     let seen = false;
     try { seen = !!sessionStorage.getItem('modalClosed'); } catch (e) {}
     if (!seen && typeof dlg.showModal === 'function' && !dlg.open) dlg.showModal();
   }
+}
+
+const nowTitle = $('#now-title'), nowNext = $('#now-next'), bar = $('#progress-bar'), prog = $('#night-progress');
+let lastIdx = -2, lastPct = -1;
+function paintLive(now) {
+  const idx = items.findIndex((it) => now >= it.start && now < it.end);
+  if (idx !== lastIdx && idx >= 0) {
+    lastIdx = idx;
+    nowTitle.textContent = items[idx].li.querySelector('.d').textContent;
+    const nx = items[idx + 1];
+    nowNext.textContent = nx ? 'A continuación · ' + nx.li.querySelector('time').textContent + ' · ' + nx.li.querySelector('.d').textContent : 'Último momento de la noche';
+  }
+  const pct = Math.max(0, Math.min(100, (now - T_20) / (T_06 - T_20) * 100));
+  const r = Math.round(pct * 10) / 10;
+  if (r !== lastPct) { lastPct = r; bar.style.width = r + '%'; prog.setAttribute('aria-valuenow', Math.round(pct)); }
 }
 
 function render(now) {
@@ -437,6 +542,7 @@ function render(now) {
     it.badge.textContent = LABEL[k];
     if (k === 'active') it.li.setAttribute('aria-current', 'step'); else it.li.removeAttribute('aria-current');
   }
+  if (state === 'live') paintLive(now);
 }
 
 function tick() {
@@ -448,6 +554,7 @@ function tick() {
 
 document.addEventListener('visibilitychange', () => { if (!document.hidden && state !== 'ended') tick(); });
 dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+$('#replay').addEventListener('click', () => { if (typeof dlg.showModal === 'function' && !dlg.open) dlg.showModal(); });
 dlg.addEventListener('close', () => { try { sessionStorage.setItem('modalClosed', 'true'); } catch (e) {} });
 tick();
 })();
