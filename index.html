@@ -68,7 +68,7 @@ pre{white-space:pre-wrap;word-break:break-word;font:15px/1.45 inherit;font-famil
     <div class="chips" id="chips"></div>
     <div id="inter" class="note"></div>
   </div>
-  <p class="note">Datos de calles: OpenStreetMap. Pueden faltar calles nuevas o tener errores: ante la duda, confirmá mirando el cartel de la esquina.</p>
+  <p class="note">Datos de calles: OpenStreetMap. Versión 4. Pueden faltar calles nuevas o tener errores: ante la duda, confirmá mirando el cartel de la esquina.</p>
 </section>
 
 <section id="s2" hidden>
@@ -179,19 +179,41 @@ async function overpass(lat,lon){
     }catch(e){throw new Error(host+': '+(e.name==='AbortError'?'tardó demasiado':e.message))}
     finally{clearTimeout(t)}
   };
+  let det='';
   try{
     const j=await Promise.any(EPS.map(one));
     ctrls.forEach(c=>c.abort());
     store.set('lastOverpass',JSON.stringify({lat,lon,j}));
     return j;
-  }catch(agg){
-    try{
-      const o=JSON.parse(store.get('lastOverpass')||'null');
-      if(o&&distM(o.lat,o.lon,lat,lon)<120){$('#err').textContent='Sin conexión al mapa: uso los datos guardados de hace un rato en este lugar.';return o.j}
-    }catch(e){}
-    const det=(agg.errors||[agg]).map(e=>e.message).join(' | ');
-    throw new Error('Los servidores de mapas no respondieron. Tocá Actualizar en unos segundos. Detalle: '+det);
-  }
+  }catch(agg){det=(agg.errors||[agg]).map(e=>e.message).join(' | ')}
+  try{
+    const j=await osmApi(lat,lon);
+    store.set('lastOverpass',JSON.stringify({lat,lon,j}));
+    return j;
+  }catch(e){det+=' | api.openstreetmap.org: '+(e.name==='AbortError'?'tardó demasiado':e.message)}
+  try{
+    const o=JSON.parse(store.get('lastOverpass')||'null');
+    if(o&&distM(o.lat,o.lon,lat,lon)<120){$('#err').textContent='Sin conexión al mapa: uso los datos guardados de hace un rato en este lugar.';return o.j}
+  }catch(e){}
+  throw new Error('Los servidores de mapas no respondieron. Tocá Actualizar en unos segundos. Detalle: '+det);
+}
+async function osmApi(lat,lon){
+  const dl=0.0026,dn=0.0026/Math.cos(lat*Math.PI/180);
+  const bb=[lon-dn,lat-dl,lon+dn,lat+dl].map(v=>v.toFixed(6)).join(',');
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);
+  try{
+    const r=await fetch('https://api.openstreetmap.org/api/0.6/map.json?bbox='+bb,{signal:c.signal});
+    if(!r.ok)throw new Error('error '+r.status);
+    let j;try{j=JSON.parse(await r.text())}catch(e){throw new Error('respuesta inválida')}
+    const N={};(j.elements||[]).forEach(e=>{if(e.type==='node')N[e.id]=e});
+    const bad=/footway|path|steps|cycleway|track|pedestrian|bridleway|service/,els=[];
+    (j.elements||[]).forEach(e=>{
+      if(e.type!=='way'||!e.tags||!e.tags.highway||!e.tags.name||bad.test(e.tags.highway))return;
+      const ids=e.nodes.filter(id=>N[id]);
+      if(ids.length>1)els.push({type:'way',tags:e.tags,nodes:ids,geometry:ids.map(id=>({lat:N[id].lat,lon:N[id].lon}))});
+    });
+    return {elements:els};
+  }finally{clearTimeout(t)}
 }
 function prepare(js,lat,lon){
   const k=Math.cos(lat*Math.PI/180),nodes={},ways=[];
