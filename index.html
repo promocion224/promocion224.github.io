@@ -1,563 +1,297 @@
 <!DOCTYPE html>
-<html lang="es" data-state="upcoming">
+<html lang="es">
 <head>
 <meta charset="utf-8">
+<title>Ubicación y partes</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Noche de Egreso · Promoción 224 · Policía de Córdoba</title>
-<meta name="description" content="Estás invitado a la Noche de Egreso de la Promoción 224 (Anexo Río Cuarto): 14 de noviembre de 2026, 20:00 hs, Quinta Colegio de Abogados.">
-<meta name="theme-color" content="#040a12">
-<meta name="color-scheme" content="dark">
-<link rel="canonical" href="https://promocion224.github.io/">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="es_AR">
-<meta property="og:site_name" content="Promoción 224 - Anexo Río Cuarto">
-<meta property="og:url" content="https://promocion224.github.io/">
-<meta property="og:title" content="Noche de Egreso · Promoción 224">
-<meta property="og:description" content="¡Estás invitado a celebrar nuestra Noche de Egreso! Consulta la fecha, lugar y detalles del evento institucional.">
-<meta property="og:image" content="https://i.postimg.cc/CxRSBszL/Whats-App-Image-2026-10-01-at-22-45-58.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital@1&display=swap">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Event","name":"Noche de Egreso - Promoción 224 Anexo Río Cuarto","startDate":"2026-11-14T20:00:00-03:00","endDate":"2026-11-15T06:00:00-03:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Quinta Colegio de Abogados"},"image":"https://i.postimg.cc/CxRSBszL/Whats-App-Image-2026-10-01-at-22-45-58.jpg"}
-</script>
-<script>document.documentElement.classList.add('js')</script>
+<meta name="theme-color" content="#0e1a2b">
 <style>
-*,*::before,*::after{box-sizing:border-box}
-:root{
-  --gold:#d4af37;
-  --gold-l:#f3d57b;
-  --gold-dark:#997a15;
-  --navy:#040a12;
-  --navy-light:#0e1c2e;
-  --navy-card:rgba(10, 22, 38, 0.75);
-  --txt:#e2e8f0;
-  --mute:#94a3b8;
-  --ok:#34d399;
-  --serif:'Cinzel', Georgia, serif;
-  color-scheme: dark;
-}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{
-  margin:0; min-height:100vh; min-height:100dvh; display:flex; justify-content:center;
-  background: var(--navy); color: #fff; font: 400 15px/1.6 'Montserrat', system-ui, sans-serif; overflow-x: hidden;
-  padding: max(25px, env(safe-area-inset-top)) max(15px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(15px, env(safe-area-inset-left));
-}
-body::before{
-  content:""; position:fixed; inset:0; z-index:-1;
-  background: radial-gradient(circle at 50% 10%, #102642 0, var(--navy) 85%);
-}
-h1,h2,p,ul,ol{margin:0}
-#sparks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.container{position:relative; z-index:1; width:100%; max-width:440px; text-align:center}
-.sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
-a:focus-visible,button:focus-visible{outline:3px solid var(--gold-l);outline-offset:3px}
-
-/* Estados institucionales */
-html[data-state=upcoming] [data-only=live],
-html[data-state=ended] [data-only=live],
-html:not([data-state=upcoming]) [data-only=upcoming],
-html:not([data-state=ended]) [data-only=ended]{display:none!important}
-html[data-state=ended] .event-box,
-html[data-state=ended] .map-cta{display:none!important}
-html[data-state=live] .honor{display:none!important}
-/* En vivo: el cronograma sube justo debajo del cartel "Evento en transcurso" */
-html[data-state=live] .container{display:flex;flex-direction:column}
-html[data-state=live] .container>*{order:3}
-html[data-state=live] .container>.intro{order:0}
-html[data-state=live] .container>.live{order:1}
-html[data-state=live] .container>.crono{order:2}
-
-/* Superficies de cristal institucional (Glassmorphism) */
-.glass{
-  background: var(--navy-card);
-  border: 1px solid rgba(212, 175, 55, 0.25);
-  border-radius: 18px;
-  box-shadow: 0 12px 30px rgba(0,0,0,0.5);
-}
-@supports (backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px)){
-  .glass{-webkit-backdrop-filter: blur(12px);backdrop-filter: blur(12px);}
-}
-
-/* Cabecera Institucional */
-.intro{animation:fadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) both}
-@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-
-/* Estilo del escudo original */
-.crest{display:block; width:84px; height:auto; margin:0 auto 12px; filter:drop-shadow(0 4px 14px rgba(212,175,55,0.4))}
-
-.institution-subtitle{
-  font: 600 11px/1.4 var(--serif); letter-spacing: 3px; color: var(--mute); text-transform: uppercase; margin-bottom: 6px;
-}
-.header-title{
-  font: 700 clamp(22px, 7vw, 28px)/1.2 var(--serif); letter-spacing: 2px; margin-bottom: 8px; text-wrap: balance;
-  background: linear-gradient(135deg, #fff 20%, var(--gold-l) 60%, var(--gold) 100%);
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-}
-.divider{
-  display: flex; align-items: center; gap: 12px; margin: 22px 0 14px;
-  font: 600 12px/1.2 var(--serif); letter-spacing: 2.5px; color: var(--gold); text-transform: uppercase;
-}
-.divider::before,.divider::after{
-  content: ""; flex: 1; height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(212,175,55,0.5), transparent);
-}
-
-/* Fotografía principal */
-.photo-wrapper{
-  padding: 6px; margin-bottom: 22px; border-radius: 16px;
-  background: linear-gradient(135deg, rgba(212,175,55,0.4), rgba(255,255,255,0.03));
-  box-shadow: 0 12px 35px rgba(0,0,0,0.7), 0 0 20px rgba(212,175,55,0.1);
-}
-.photo-frame{position: relative; overflow: hidden; border-radius: 12px}
-.photo-frame::after{
-  content: ""; position: absolute; inset: auto 0 0; height: 40%;
-  background: linear-gradient(to top, rgba(4,10,18,0.9), transparent); pointer-events: none;
-}
-.group-photo{
-  display: block; width: 100%; height: auto; object-fit: cover;
-  will-change: transform; animation: kenburns 20s ease-in-out infinite alternate;
-}
-@keyframes kenburns{to{transform:scale(1.06)}}
-
-/* Cuenta Regresiva */
-.countdown{display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 18px 0}
-.card{padding: 10px 4px; border-radius: 14px}
-.num{display: block; font: 700 24px/1 var(--serif); color: #fff; font-variant-numeric: tabular-nums}
-.label{display: block; margin-top: 5px; font-size: 10px; font-weight: 700; letter-spacing: 1px; color: var(--gold)}
-.pulse{animation: pulse 1.2s ease-in-out infinite}
-@keyframes pulse{50%{color: var(--gold-l); text-shadow: 0 0 10px rgba(243,213,123,0.6)}}
-.star{margin: 16px 0; color: var(--gold); font-size: 14px; opacity: 0.7}
-
-/* Detalles del Evento */
-.event-box{padding: 20px; margin-bottom: 18px}
-.event-date{font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 4px; font-family: var(--serif)}
-.event-time{font-size: 14px; font-weight: 600; color: var(--gold-l); margin-bottom: 10px}
-.event-location{font: 600 15px/1.4 var(--serif); color: var(--gold-l); margin-bottom: 4px}
-.event-location-sub{font-size: 13px; color: var(--mute)}
-
-/* Valores de Tarjeta */
-.ticket-price-box{padding: 16px 18px; margin-bottom: 18px; text-align: left}
-.ticket-title{margin-bottom: 10px; text-align: center; font: 700 12px/1.2 var(--serif); letter-spacing: 2px; text-transform: uppercase; color: var(--gold)}
-.ticket-list{list-style: none; padding: 0; font-size: 13.5px}
-.ticket-list li{display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 7px 0; border-bottom: 1px solid rgba(212,175,55,0.12)}
-.ticket-list li:last-child{border: 0; padding-bottom: 0}
-.price{color: var(--gold-l); font-weight: 700}
-.free{color: var(--ok); font-weight: 700}
-
-/* Botones institucionales */
-.btn{
-  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 14px 20px;
-  margin-bottom: 10px; border: 0; border-radius: 30px; font: 700 14px/1.3 'Montserrat', sans-serif;
-  text-decoration: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-}
-.btn:active{transform: scale(0.97)}
-@media (hover:hover){.btn:hover{transform: translateY(-2px)}}
-.btn-gold{
-  background: linear-gradient(135deg, var(--gold-l) 0%, var(--gold) 50%, var(--gold-dark) 100%);
-  color: var(--navy); box-shadow: 0 6px 20px rgba(212,175,55,0.3);
-}
-.btn-sub{margin-bottom: 22px; font-size: 11.5px; color: var(--mute)}
-
-/* Secciones de Información y Cronograma */
-.info-box{padding: 18px; margin-bottom: 18px}
-.info-box-title{margin-bottom: 8px; font: 700 14px/1.3 var(--serif); color: var(--gold); display: flex; align-items: center; justify-content: center; gap: 6px}
-.info-box-text{font-size: 13.5px; line-height: 1.55; color: #cbd5e1}
-
-.timeline{list-style: none; padding: 0; display: grid; gap: 6px; text-align: left}
-.timeline li{
-  display: grid; grid-template-columns: 65px 1fr; align-items: center; gap: 4px 10px;
-  padding: 10px 12px; border: 1px solid transparent; border-radius: 12px; background: rgba(255,255,255,0.01);
-}
-.timeline time{font: 700 12.5px/1.2 var(--serif); color: var(--gold)}
-.timeline span.d{font-size: 13.5px; color: var(--txt)}
-.timeline li[aria-current=step]{background: rgba(212,175,55,0.07); border-color: rgba(212,175,55,0.4)}
-.badge{grid-column: 2; justify-self: start; padding: 2px 8px; border-radius: 20px; font-size: 10px; font-weight: 700; text-transform: uppercase}
-.badge:empty{display: none}
-.badge[data-s=pending]{color: var(--mute); background: rgba(148,163,184,0.12)}
-.badge[data-s=active]{color: var(--ok); background: rgba(52,211,153,0.14)}
-.badge[data-s=done]{color: var(--gold-l); background: rgba(212,175,55,0.12)}
-
-/* En vivo: diseño elegante */
-.live{
-  position: relative; margin: 18px 0 22px; padding: 30px 22px 24px; border-color: rgba(212,175,55,0.5);
-  box-shadow: 0 0 40px rgba(212,175,55,0.16), 0 12px 30px rgba(0,0,0,0.5);
-  background: linear-gradient(180deg, rgba(16,38,66,0.8), rgba(6,14,24,0.85));
-  animation: fadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.live::after{
-  content: ""; position: absolute; inset: 7px; border: 1px solid rgba(212,175,55,0.3); border-radius: 13px; pointer-events: none;
-}
-.live > *{position: relative; z-index: 1}
-.live-kicker{display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 11px/1.4 'Montserrat', sans-serif; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-l)}
-.dot{width: 6px; height: 6px; border-radius: 50%; background: var(--gold-l); box-shadow: 0 0 10px var(--gold-l); animation: blink 1.6s infinite}
-@keyframes blink{50%{opacity: 0.3}}
-.live-title{
-  margin: 14px 0 6px; font: 700 clamp(22px, 7vw, 27px)/1.25 var(--serif); letter-spacing: 2px; text-wrap: balance;
-  background: linear-gradient(135deg, #fff 20%, var(--gold-l) 65%, var(--gold) 100%);
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-}
-.live-sub{font: 500 12px/1.4 'Montserrat', sans-serif; letter-spacing: 2px; text-transform: uppercase; color: var(--mute)}
-.live-rule{display: flex; align-items: center; gap: 10px; margin: 16px 0; color: var(--gold); font-size: 9px}
-.live-rule::before,.live-rule::after{content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(212,175,55,0.6))}
-.live-rule::after{transform: scaleX(-1)}
-.now-label{font: 600 10.5px/1.2 'Montserrat', sans-serif; letter-spacing: 3px; text-transform: uppercase; color: var(--gold)}
-.now-title{margin: 8px 0 6px; font: 600 clamp(18px, 5.6vw, 21px)/1.35 var(--serif); letter-spacing: 1px; color: #fff; text-wrap: balance}
-.now-next{min-height: 1.5em; font-size: 12.5px; color: var(--mute)}
-.progress{height: 4px; margin: 20px 0 8px; border-radius: 4px; background: rgba(212,175,55,0.15); overflow: hidden}
-.progress-bar{display: block; height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, var(--gold-dark), var(--gold-l)); box-shadow: 0 0 10px rgba(243,213,123,0.6); transition: width 1s linear}
-.progress-scale{display: flex; justify-content: space-between; font: 600 10.5px/1 var(--serif); letter-spacing: 1px; color: var(--gold)}
-
-/* Cierre del evento */
-.finale{
-  position: relative; overflow: hidden; margin: 18px 0 24px; padding: 28px 20px 24px;
-  border: 2px solid var(--gold); box-shadow: 0 0 35px rgba(212,175,55,0.3);
-  animation: fadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.finale::before{
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(circle at 50% 0, rgba(243,213,123,0.2), transparent 65%);
-}
-.finale > *{position: relative}
-.finale-orn{font-size: 13px; letter-spacing: 6px; color: var(--gold); opacity: 0.85}
-.finale-kicker{margin: 10px 0 12px; font: 600 11px/1.4 var(--serif); letter-spacing: 3px; text-transform: uppercase; color: var(--mute)}
-.finale-title{
-  font: 700 clamp(22px, 7vw, 27px)/1.25 var(--serif); letter-spacing: 1px; text-wrap: balance;
-  background: linear-gradient(135deg, #fff 20%, var(--gold-l) 70%, var(--gold) 100%);
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-}
-.finale-num{
-  margin: 12px 0 6px; font: 800 84px/1 var(--serif); letter-spacing: 4px;
-  background: linear-gradient(110deg, var(--gold-dark) 20%, var(--gold-l) 45%, #fff 50%, var(--gold-l) 55%, var(--gold-dark) 80%);
-  background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  animation: shimmer 4s linear infinite; filter: drop-shadow(0 4px 16px rgba(212,175,55,0.35));
-}
-@keyframes shimmer{to{background-position: -250% 0}}
-.finale-text{margin-bottom: 14px; font: 500 16px/1.6 'Montserrat', system-ui, sans-serif; color: #fff}
-.finale-meta{margin-bottom: 20px; font-size: 12.5px; font-weight: 600; letter-spacing: 1px; color: var(--gold-l)}
-.finale .btn{margin-bottom: 0}
-
-/* Diálogo Modal de Cierre */
-dialog{
-  max-width: min(350px, calc(100vw - 32px)); padding: 0; border: 2px solid var(--gold);
-  border-radius: 20px; color: #fff; text-align: center;
-  background: linear-gradient(135deg, #0e1c2e, var(--navy));
-  box-shadow: 0 20px 40px rgba(0,0,0,0.8), 0 0 25px rgba(212,175,55,0.25);
-}
-dialog::backdrop{background: rgba(4,10,18,0.8); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px)}
-dialog[open]{animation: fadeInModal 0.5s ease-out}
-@keyframes fadeInModal{from{opacity:0;transform:scale(0.96)}to{opacity:1;transform:none}}
-.dlg-body{padding: 26px 20px}
-.modal-title{margin-bottom: 12px; font: 700 17px/1.3 var(--serif); letter-spacing: 1px; color: var(--gold-l)}
-.modal-text{margin-bottom: 20px; font: 500 17px/1.65 'Montserrat', system-ui, sans-serif; color: #fff}
-.modal-close{width: auto; display: inline-block; padding: 10px 22px; margin: 0; font-size: 12.5px}
-
-/* Citas y Créditos */
-.footer-quote{
-  margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(212,175,55,0.25);
-  font: italic 16px/1.4 'Playfair Display', Georgia, serif; color: var(--gold-l); text-wrap: balance;
-}
-.credits{display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 20px; font-size: 11.5px; font-weight: 500; color: var(--mute)}
-.credits-author{color: var(--gold); font-weight: 600}
-.credits-icon{
-  display: inline-grid; place-items: center; width: 30px; height: 30px; border: 1px solid rgba(212,175,55,0.3);
-  border-radius: 50%; background: rgba(212,175,55,0.08); color: var(--gold); text-decoration: none; font-size: 12px;
-}
-
-/* Animaciones de Scroll */
-.js .reveal{opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease}
-.js .reveal.show{opacity: 1; transform: none}
-
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation: none!important; transition: none!important; scroll-behavior: auto!important}
-  .js .reveal{opacity: 1; transform: none}
-  #sparks{display: none}
-}
+:root{--bg:#0e1a2b;--panel:#16263c;--line:#2a4160;--tx:#eef3fa;--mut:#9db0c9;--ac:#ffc940;--ok:#4fd18b;--bad:#ff7a6b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:560px;margin:0 auto;padding:12px 14px 40px}
+nav{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
+nav button{flex:1;padding:12px;border:1px solid var(--line);background:var(--panel);color:var(--mut);border-radius:8px;font:600 15px inherit;font-family:inherit}
+nav button[aria-selected=true]{background:var(--ac);color:#1a1300;border-color:var(--ac)}
+section[hidden]{display:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;margin:10px 0}
+.radio{border-color:var(--ac);border-width:2px}
+.radio small{color:var(--mut)}
+#radio{font-size:25px;font-weight:700;line-height:1.2;margin:6px 0 4px;overflow-wrap:anywhere}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button.b{flex:1;min-width:120px;padding:13px;border-radius:8px;border:1px solid var(--line);background:#20375a;color:var(--tx);font:600 15px inherit;font-family:inherit}
+button.p{background:var(--ac);color:#1a1300;border-color:var(--ac)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8fc1ff;outline-offset:2px}
+.gps{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mut)}
+.acc{font-weight:700}.good{color:var(--ok)}.mid{color:var(--ac)}.low{color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{padding:8px 11px;border:1px solid var(--line);border-radius:20px;background:#0f2038;color:var(--tx);font:14px inherit;font-family:inherit}
+.chip.on{border-color:var(--ac);background:#3a3010}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px;border-radius:8px;border:1px solid var(--line);background:#0f2038;color:var(--tx);font:16px inherit;font-family:inherit}
+textarea{min-height:76px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+pre{white-space:pre-wrap;word-break:break-word;font:15px/1.45 inherit;font-family:inherit;margin:0;background:#0b1626;border-radius:8px;padding:12px;border:1px dashed var(--line)}
+.note{font-size:13px;color:var(--mut);margin:8px 0 0}
+.msg{color:var(--bad);font-size:14px;margin-top:8px}
 </style>
 </head>
 <body>
-<canvas id="sparks" aria-hidden="true"></canvas>
+<main>
+<nav role="tablist">
+  <button role="tab" id="t1" aria-selected="true">Dónde estoy</button>
+  <button role="tab" id="t2" aria-selected="false">Mensaje</button>
+</nav>
 
-<main class="container">
-  <header class="intro">
-    <img class="crest" src="https://www.policiacordoba.gov.ar/ingreso/images/escudosub-ofic.png" width="84" alt="Escudo Escuela de Suboficiales de Policía General Manuel Belgrano" decoding="async">
-    <p class="institution-subtitle">Anexo Río Cuarto</p>
-    <h1 class="header-title">NOCHE DE EGRESO</h1>
-    <p class="divider">Promoción 224</p>
-    
-    <div class="photo-wrapper">
-      <div class="photo-frame">
-        <img class="group-photo" src="https://i.postimg.cc/CxRSBszL/Whats-App-Image-2026-10-01-at-22-45-58.jpg" alt="Promoción 224 - Anexo Río Cuarto" fetchpriority="high" decoding="async">
-      </div>
+<section id="s1">
+  <div class="card radio">
+    <small>Para informar por radio</small>
+    <div id="radio">Tocá “Ubicarme”</div>
+    <small id="radioSub"></small>
+    <div class="row">
+      <button class="b p" id="go">Ubicarme</button>
+      <button class="b" id="copyLoc">Copiar</button>
+      <button class="b" id="toMsg">Usar en mensaje</button>
     </div>
-  </header>
-
-  <!-- Estado en Vivo -->
-  <section class="live glass" data-only="live" aria-labelledby="live-title">
-    <p class="live-kicker"><span class="dot"></span>En este momento<span class="dot"></span></p>
-    <h2 class="live-title" id="live-title">La noche ha comenzado</h2>
-    <p class="live-sub">Promoción 224 · Anexo Río Cuarto</p>
-    <p class="live-rule" aria-hidden="true">◆</p>
-    <div aria-live="polite">
-      <p class="now-label">Ahora</p>
-      <p class="now-title" id="now-title">&nbsp;</p>
-      <p class="now-next" id="now-next"></p>
-    </div>
-    <div class="progress" role="progressbar" id="night-progress" aria-label="Avance de la noche" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="progress-bar" id="progress-bar"></span></div>
-    <div class="progress-scale" aria-hidden="true"><span>20:00</span><span>06:00</span></div>
-  </section>
-
-  <!-- Cierre del evento -->
-  <section class="finale glass" data-only="ended" aria-labelledby="finale-title">
-    <p class="finale-orn" aria-hidden="true">✦ ✦ ✦</p>
-    <p class="finale-kicker">Noche de Egreso concluida</p>
-    <h2 class="finale-title" id="finale-title">Gracias por hacer historia</h2>
-    <p class="finale-num" aria-hidden="true">224</p>
-    <p class="finale-text">Una noche para no olvidar, compartida con quienes hicieron posible esta Promoción.</p>
-    <p class="finale-meta">14 · 11 · 2026 &nbsp;—&nbsp; Quinta Colegio de Abogados</p>
-    <button class="btn btn-gold" id="replay" type="button"><span aria-hidden="true">✨</span> Ver mensaje de cierre</button>
-  </section>
-
-  <!-- Cuenta Regresiva -->
-  <section data-only="upcoming" aria-labelledby="faltan">
-    <h2 class="divider reveal" id="faltan">Cuenta Regresiva</h2>
-    <div class="countdown reveal" role="timer" aria-label="Tiempo restante para la Noche de Egreso">
-      <div class="card glass"><span class="num" data-cd>00</span><span class="label">DÍAS</span></div>
-      <div class="card glass"><span class="num" data-cd>00</span><span class="label">HRS</span></div>
-      <div class="card glass"><span class="num" data-cd>00</span><span class="label">MIN</span></div>
-      <div class="card glass"><span class="num pulse" data-cd>00</span><span class="label">SEG</span></div>
-    </div>
-    <p class="star" aria-hidden="true">✦ ✦ ✦</p>
-  </section>
-
-  <!-- Fecha y Ubicación -->
-  <section class="event-box glass reveal" aria-label="Fecha y lugar">
-    <p class="event-date" data-only="upcoming"><time datetime="2026-11-14">14 de Noviembre de 2026</time></p>
-    <p class="event-time" data-only="upcoming"><span aria-hidden="true">⏰</span> <time datetime="20:00">20:00 hs</time></p>
-    <p class="event-location">Quinta Colegio de Abogados</p>
-    <p class="event-location-sub">Río Cuarto, Córdoba</p>
-  </section>
-
-  <!-- Botón Google Maps -->
-  <div class="reveal map-cta">
-    <a class="btn btn-gold" href="https://maps.app.goo.gl/n3C1s9eJcV7gqZJSA" target="_blank" rel="noopener noreferrer">
-      <span aria-hidden="true">📍</span> Cómo llegar al lugar
-      <span class="sr-only"> (se abre en Google Maps, en una pestaña nueva)</span>
-    </a>
-    <p class="btn-sub" data-only="upcoming">Acceso directo a Google Maps</p>
+    <div class="msg" id="err" role="alert"></div>
   </div>
 
-  <!-- Valor de Tarjetas -->
-  <section data-only="upcoming" class="reveal" aria-label="Valor de la tarjeta">
-    <div class="ticket-price-box glass">
-      <h2 class="ticket-title">Valor de la Tarjeta</h2>
-      <ul class="ticket-list">
-        <li><span>Adultos</span><span class="price">$157.000</span></li>
-        <li><span>Menores de 12 años</span><span class="price">$78.500</span></li>
-        <li><span>Niños (sin silla)</span><span class="free">NO PAGAN</span></li>
-      </ul>
+  <div class="card">
+    <div class="gps"><span id="coords">Sin posición</span><span>Precisión: <span class="acc" id="acc">–</span></span></div>
+    <p class="note">Esperá a que la precisión baje de 20 m antes de informar. Con cielo abierto mejora rápido.</p>
+  </div>
+
+  <div class="card">
+    <b>Calles cercanas</b>
+    <p class="note">Si estás en otra calle que la indicada, tocala y se recalcula.</p>
+    <div class="chips" id="chips"></div>
+    <div id="inter" class="note"></div>
+  </div>
+  <p class="note">Datos de calles: OpenStreetMap. Pueden faltar calles nuevas o tener errores: ante la duda, confirmá mirando el cartel de la esquina.</p>
+</section>
+
+<section id="s2" hidden>
+  <div class="card">
+    <label for="tipo">Tipo de parte</label>
+    <select id="tipo">
+      <option value="CONTROL DE OBJETIVOS">Control de objetivos</option>
+      <option value="CONTROL DE PERSONA">Control de persona</option>
+      <option value="CONTROL VEHICULAR">Control vehicular</option>
+      <option value="otro">Otro (título libre)</option>
+    </select>
+    <div id="otroW" hidden><label for="otro">Título</label><input id="otro" placeholder="Ej: PREVENCIÓN EN VÍA PÚBLICA"></div>
+
+    <label for="lugar">Lugar</label>
+    <input id="lugar" placeholder="Sector céntrico / calle y calle">
+    <div class="row"><button class="b" id="insLoc" type="button">Insertar mi ubicación</button></div>
+
+    <div id="xPersona" hidden>
+      <label for="pNom">Persona controlada</label><input id="pNom" placeholder="Apellido y nombre">
+      <div class="two"><div><label for="pEdad">Edad</label><input id="pEdad" inputmode="numeric"></div><div><label for="pDni">DNI</label><input id="pDni" inputmode="numeric"></div></div>
+      <label for="pDom">Domicilio (s/c)</label><input id="pDom" placeholder="Calle y entre calles">
     </div>
-  </section>
-
-  <!-- Promoción / Aspirantes -->
-  <section class="honor" aria-labelledby="promocion">
-    <h2 class="divider reveal" id="promocion">Promoción 224</h2>
-    <div class="info-box glass reveal">
-      <p class="info-box-title"><span aria-hidden="true">🎖️</span> Honor y Vocación</p>
-      <p class="info-box-text">Cuerpo de Aspirantes a Agentes del Anexo Río Cuarto. Celebramos la culminación de esta etapa de formación y compromiso institucional.</p>
+    <div id="xVeh" hidden>
+      <div class="two"><div><label for="vDom">Dominio</label><input id="vDom" autocapitalize="characters"></div><div><label for="vDes">Marca / modelo</label><input id="vDes"></div></div>
+      <label for="vCon">Conductor</label><input id="vCon" placeholder="Apellido y nombre, edad, DNI">
     </div>
-  </section>
 
-  <!-- Dress Code -->
-  <section data-only="upcoming" aria-labelledby="dress">
-    <h2 class="divider reveal" id="dress">Dress Code</h2>
-    <div class="info-box glass reveal">
-      <p class="info-box-title"><span aria-hidden="true">👔</span> Elegante / Formal</p>
-      <p class="info-box-text">Te esperamos con tu mejor outfit formal para celebrar esta solemne y gran noche juntos.</p>
+    <label for="nov">Novedad</label>
+    <select id="nov"><option value="sin">Sin novedad</option><option value="con">Con novedad</option></select>
+    <textarea id="novTxt" hidden placeholder="Detalle de la novedad"></textarea>
+  </div>
+
+  <div class="card">
+    <b>Datos fijos</b>
+    <p class="note">Se guardan en este teléfono para no cargarlos cada vez.</p>
+    <label for="urd">Unidad</label><input id="urd" value="U.R.D RIO II">
+    <label for="pat">Patrulla</label><input id="pat" value="PATRULLA PREVENTIVA RÍO SEGUNDO-PILAR">
+    <div class="two"><div><label for="mov">Móvil</label><input id="mov" inputmode="numeric"></div><div><label for="cal">Tipo de móvil</label><input id="cal" value="CALANDRIA"></div></div>
+    <label for="per">Personal (uno por línea)</label>
+    <textarea id="per" placeholder="Sgto. 1ro. Apellido Nombre&#10;Agt. Oliva Javier"></textarea>
+  </div>
+
+  <div class="card">
+    <b>Vista previa</b>
+    <pre id="out" style="margin-top:8px"></pre>
+    <div class="row">
+      <button class="b p" id="copyMsg">Copiar</button>
+      <button class="b" id="wa">Abrir en WhatsApp</button>
     </div>
-  </section>
-
-  <!-- Cronograma -->
-  <section class="crono" aria-labelledby="crono">
-    <h2 class="divider reveal" id="crono"><span data-only="upcoming">Cronograma</span><span data-only="live">Cronograma en vivo</span><span data-only="ended">Así fue la noche</span></h2>
-    <div class="info-box glass reveal">
-      <ol class="timeline" id="schedule">
-        <li><time datetime="2026-11-14T20:00-03:00">20:00 hs</time><span class="d">Recepción e ingreso de invitados</span><span class="badge"></span></li>
-        <li><time datetime="2026-11-14T21:00-03:00">21:00 hs</time><span class="d">Ingreso de egresados y brindis</span><span class="badge"></span></li>
-        <li><time datetime="2026-11-14T22:00-03:00">22:00 hs</time><span class="d">Cena de egreso</span><span class="badge"></span></li>
-        <li><time datetime="2026-11-15T00:00-03:00">00:00 hs</time><span class="d">Apertura de pista y fiesta 🎉</span><span class="badge"></span></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- Menú especial -->
-  <section data-only="upcoming" aria-labelledby="menu">
-    <h2 class="divider reveal" id="menu">Menú Especial</h2>
-    <div class="info-box glass reveal">
-      <p class="info-box-title"><span aria-hidden="true">🥗</span> Restricciones Alimentarias</p>
-      <p class="info-box-text">Si requieres un menú especial (Celíaco, Vegetariano, Vegano u otra restricción), por favor comunícate con la organización con anticipación.</p>
-    </div>
-  </section>
-
-  <p class="footer-quote reveal">“El deber nos unió, la historia nos recordará.”</p>
-
-  <footer class="credits">
-    <span>© 2026 Diseñado por · <span class="credits-author">Oliva</span></span>
-    <a class="credits-icon" href="https://wa.me/5491164664816" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp"><span aria-hidden="true">💬</span></a>
-  </footer>
+    <div class="msg" id="msgOk" style="color:var(--ok)" role="status"></div>
+  </div>
+</section>
 </main>
 
-<!-- Modal de Cierre -->
-<dialog id="closing" aria-labelledby="closing-title">
-  <div class="dlg-body">
-    <h2 class="modal-title" id="closing-title">✨ ¡GRACIAS POR HACER HISTORIA! ✨</h2>
-    <p class="modal-text">“Las luces se apagan, pero los recuerdos quedan para siempre. Gracias por compartir esta noche inolvidable con la Promoción 224. ¡Hasta nuestro próximo gran encuentro!”</p>
-    <form method="dialog"><button class="btn btn-gold modal-close" autofocus>Cerrar</button></form>
-  </div>
-</dialog>
-
 <script>
-(() => {
-'use strict';
-const $ = (s) => document.querySelector(s);
-const root = document.documentElement;
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const $=s=>document.querySelector(s);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
-const T_20 = new Date('2026-11-14T20:00:00-03:00').getTime();
-const T_21 = new Date('2026-11-14T21:00:00-03:00').getTime();
-const T_22 = new Date('2026-11-14T22:00:00-03:00').getTime();
-const T_00 = new Date('2026-11-15T00:00:00-03:00').getTime();
-const T_06 = new Date('2026-11-15T06:00:00-03:00').getTime();
-const SLOTS = [[T_20, T_21], [T_21, T_22], [T_22, T_00], [T_00, T_06]];
-const LABEL = { pending: 'Próximamente ⌛', active: 'En curso 🟢', done: 'Finalizado ✓' };
+/* ---------- pestañas ---------- */
+function tab(n){
+  $('#s1').hidden=n!==1;$('#s2').hidden=n!==2;
+  $('#t1').setAttribute('aria-selected',n===1);$('#t2').setAttribute('aria-selected',n===2);
+  window.scrollTo(0,0);
+}
+$('#t1').onclick=()=>tab(1);$('#t2').onclick=()=>tab(2);
 
-/* Aparición al scroll */
-const reveals = document.querySelectorAll('.reveal');
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
-  }), { threshold: .12 });
-  reveals.forEach((el) => io.observe(el));
-} else {
-  reveals.forEach((el) => el.classList.add('show'));
+/* ---------- GPS ---------- */
+let fix=null,streets=null,mainName=null,lugarTxt='';
+function accClass(a){return a<=20?'good':a<=50?'mid':'low'}
+function showFix(p){
+  const a=Math.round(p.coords.accuracy);
+  $('#coords').textContent=p.coords.latitude.toFixed(6)+', '+p.coords.longitude.toFixed(6);
+  const e=$('#acc');e.textContent='±'+a+' m';e.className='acc '+accClass(a);
+}
+function getFix(ms){
+  return new Promise((res,rej)=>{
+    if(!navigator.geolocation){rej(new Error('Este navegador no tiene GPS.'));return}
+    let best=null,id=null,done=false;
+    const fin=()=>{if(done)return;done=true;navigator.geolocation.clearWatch(id);best?res(best):rej(new Error('No se pudo obtener la posición.'))};
+    id=navigator.geolocation.watchPosition(p=>{
+      if(!best||p.coords.accuracy<best.coords.accuracy)best=p;
+      showFix(best);
+      if(best.coords.accuracy<=10)fin();
+    },e=>{
+      if(done)return;done=true;navigator.geolocation.clearWatch(id);
+      rej(new Error(e.code===1?'Permiso de ubicación denegado. Habilitalo en los ajustes del navegador.':'No se pudo obtener la posición. Probá al aire libre.'));
+    },{enableHighAccuracy:true,maximumAge:0,timeout:15000});
+    setTimeout(fin,ms);
+  });
 }
 
-/* Destellos dorados en canvas */
-(() => {
-  const c = $('#sparks'), g = c.getContext('2d');
-  const COUNT = (innerWidth < 768 || reduceMotion.matches) ? 14 : 32;
-  let w, h, raf = 0;
-  const fit = () => { w = c.width = innerWidth; h = c.height = innerHeight; };
-  fit();
-  addEventListener('resize', fit, { passive: true });
-  const p = Array.from({ length: COUNT }, () => ({
-    x: Math.random() * w, y: Math.random() * h,
-    r: Math.random() * 1.5 + .4, v: Math.random() * .2 + .06, a: Math.random() * 6.283
-  }));
-  g.fillStyle = '#f3d57b';
-  const draw = () => {
-    g.clearRect(0, 0, w, h);
-    for (const s of p) {
-      s.y -= s.v; s.a += .025;
-      if (s.y < -5) { s.y = h + 5; s.x = Math.random() * w; }
-      g.globalAlpha = .2 + .3 * Math.abs(Math.sin(s.a));
-      g.beginPath(); g.arc(s.x, s.y, s.r, 0, 6.283); g.fill();
+/* ---------- calles (OpenStreetMap / Overpass) ---------- */
+const EPS=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
+async function overpass(lat,lon){
+  const q='[out:json][timeout:20];way(around:250,'+lat+','+lon+')["highway"]["name"]["highway"!~"footway|path|steps|cycleway|track|pedestrian|bridleway|service"];out body;>;out skel qt;';
+  let last;
+  for(const u of EPS){
+    try{
+      const c=new AbortController();const t=setTimeout(()=>c.abort(),12000);
+      const r=await fetch(u,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'},signal:c.signal});
+      clearTimeout(t);
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      return await r.json();
+    }catch(e){last=e}
+  }
+  throw new Error('Esta versión publicada no puede consultar las calles (el hosting bloquea sitios externos). Subí el archivo a tu propio GitHub Pages para ver las esquinas. El GPS y el generador de mensajes funcionan igual.');
+}
+function prepare(js,lat,lon){
+  const k=Math.cos(lat*Math.PI/180),nodes={},ways=[];
+  for(const e of js.elements){
+    if(e.type==='node')nodes[e.id]={x:(e.lon-lon)*111320*k,y:(e.lat-lat)*110540};
+    else if(e.type==='way'&&e.tags&&e.tags.name)ways.push({name:e.tags.name,n:e.nodes});
+  }
+  const byNode={};
+  for(const w of ways)for(const id of w.n){(byNode[id]=byNode[id]||new Set()).add(w.name)}
+  const near={};
+  for(const w of ways){
+    for(let i=0;i<w.n.length-1;i++){
+      const a=nodes[w.n[i]],b=nodes[w.n[i+1]];if(!a||!b)continue;
+      const dx=b.x-a.x,dy=b.y-a.y,l2=dx*dx+dy*dy;
+      let t=l2?-(a.x*dx+a.y*dy)/l2:0;t=Math.max(0,Math.min(1,t));
+      const d=Math.hypot(a.x+t*dx,a.y+t*dy);
+      if(!near[w.name]||d<near[w.name].d)near[w.name]={d,dx,dy};
     }
-    raf = requestAnimationFrame(draw);
-  };
-  const start = () => { if (!raf && !document.hidden && !reduceMotion.matches) draw(); };
-  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
-  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
-  reduceMotion.addEventListener('change', (e) => e.matches ? stop() : start());
-  start();
-})();
-
-/* Cuenta regresiva y estados del evento */
-const cd = [...document.querySelectorAll('[data-cd]')];
-const items = [...document.querySelectorAll('#schedule li')].map((li, i) => ({
-  li, badge: li.querySelector('.badge'), start: SLOTS[i][0], end: SLOTS[i][1], k: ''
-}));
-const dlg = $('#closing');
-let state = '', timer = 0;
-
-const loadConfetti = () => window.confetti ? Promise.resolve() : new Promise((ok, fail) => {
-  const s = document.createElement('script');
-  s.src = 'https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js';
-  s.onload = ok; s.onerror = fail; document.head.append(s);
-});
-
-function enter(next) {
-  if (next === 'live' && !reduceMotion.matches) {
-    loadConfetti().then(() => confetti({ particleCount: 120, spread: 90, origin: { y: .6 }, colors: ['#f3d57b', '#d4af37', '#34d399', '#ffffff', '#60a5fa'] })).catch(() => {});
   }
-  if (next === 'ended') {
-    if (!reduceMotion.matches) {
-      const gold = ['#f3d57b', '#d4af37', '#997a15', '#ffffff'];
-      loadConfetti().then(() => {
-        const shot = (x, angle) => confetti({ particleCount: 70, angle, spread: 65, startVelocity: 48, origin: { x, y: .85 }, colors: gold, ticks: 220 });
-        shot(0.05, 60); shot(0.95, 120);
-        setTimeout(() => { shot(0.1, 70); shot(0.9, 110); }, 700);
-        setTimeout(() => confetti({ particleCount: 90, spread: 100, origin: { y: .4 }, colors: gold, gravity: .6, ticks: 260 }), 1400);
-      }).catch(() => {});
-    }
-    let seen = false;
-    try { seen = !!sessionStorage.getItem('modalClosed'); } catch (e) {}
-    if (!seen && typeof dlg.showModal === 'function' && !dlg.open) dlg.showModal();
-  }
+  return {nodes,byNode,near};
 }
-
-const nowTitle = $('#now-title'), nowNext = $('#now-next'), bar = $('#progress-bar'), prog = $('#night-progress');
-let lastIdx = -2, lastPct = -1;
-function paintLive(now) {
-  const idx = items.findIndex((it) => now >= it.start && now < it.end);
-  if (idx !== lastIdx && idx >= 0) {
-    lastIdx = idx;
-    nowTitle.textContent = items[idx].li.querySelector('.d').textContent;
-    const nx = items[idx + 1];
-    nowNext.textContent = nx ? 'A continuación · ' + nx.li.querySelector('time').textContent + ' · ' + nx.li.querySelector('.d').textContent : 'Último momento de la noche';
+function describe(name){
+  const {nodes,byNode,near}=streets,m=near[name];
+  const L=Math.hypot(m.dx,m.dy)||1,ux=m.dx/L,uy=m.dy/L;
+  let pos=null,neg=null;
+  for(const id in byNode){
+    const s=byNode[id];if(!s.has(name)||s.size<2||!nodes[id])continue;
+    const nd=nodes[id],d=Math.hypot(nd.x,nd.y);
+    const cross=[...s].filter(x=>x!==name);
+    const o={d,cross};
+    if(nd.x*ux+nd.y*uy>=0){if(!pos||d<pos.d)pos=o}else{if(!neg||d<neg.d)neg=o}
   }
-  const pct = Math.max(0, Math.min(100, (now - T_20) / (T_06 - T_20) * 100));
-  const r = Math.round(pct * 10) / 10;
-  if (r !== lastPct) { lastPct = r; bar.style.width = r + '%'; prog.setAttribute('aria-valuenow', Math.round(pct)); }
+  const cs=o=>o.cross.join(' / ');
+  let txt,sub='';
+  const nearest=[pos,neg].filter(Boolean).sort((a,b)=>a.d-b.d)[0];
+  if(nearest&&nearest.d<=20){txt=name+' y '+cs(nearest);sub='En la esquina'}
+  else if(pos&&neg){txt=name+' entre '+cs(neg)+' y '+cs(pos);sub='A '+Math.round(neg.d)+' m de '+cs(neg)+' y '+Math.round(pos.d)+' m de '+cs(pos)}
+  else if(nearest){txt=name+', cerca de '+cs(nearest);sub='A '+Math.round(nearest.d)+' m de '+cs(nearest)}
+  else{txt=name;sub='No se encontraron esquinas cercanas'}
+  return {txt,sub,pos,neg};
 }
-
-function render(now) {
-  const next = now < T_20 ? 'upcoming' : now < T_06 ? 'live' : 'ended';
-  if (next !== state) { state = next; root.dataset.state = next; enter(next); }
-
-  if (state === 'upcoming') {
-    const d = T_20 - now;
-    [d / 864e5, d % 864e5 / 36e5, d % 36e5 / 6e4, d % 6e4 / 1e3].forEach((v, i) => {
-      const t = String(Math.floor(v)).padStart(2, '0');
-      if (cd[i].textContent !== t) cd[i].textContent = t;
-    });
-    return;
+function render(){
+  const names=Object.keys(streets.near).sort((a,b)=>streets.near[a].d-streets.near[b].d);
+  if(!names.length){$('#radio').textContent='Sin calles cercanas';$('#radioSub').textContent='Probá de nuevo con mejor señal.';return}
+  if(!mainName||!streets.near[mainName])mainName=names[0];
+  const r=describe(mainName);
+  lugarTxt=r.txt;
+  $('#radio').textContent=r.txt;$('#radioSub').textContent=r.sub;
+  $('#chips').innerHTML='';
+  names.slice(0,8).forEach(n=>{
+    const b=document.createElement('button');b.type='button';
+    b.className='chip'+(n===mainName?' on':'');
+    b.textContent=n+' · '+Math.round(streets.near[n].d)+' m';
+    b.onclick=()=>{mainName=n;render()};
+    $('#chips').appendChild(b);
+  });
+  const show=o=>o?o.cross.join(' / ')+' ('+Math.round(o.d)+' m)':'sin datos';
+  $('#inter').textContent='Esquinas sobre '+mainName+': '+show(r.neg)+' · '+show(r.pos);
+}
+async function locate(){
+  const btn=$('#go');btn.disabled=true;btn.textContent='Buscando GPS…';
+  $('#err').textContent='';$('#radio').textContent='Buscando señal…';$('#radioSub').textContent='Quedate quieto unos segundos.';
+  try{
+    fix=await getFix(7000);
+    btn.textContent='Consultando calles…';
+    const js=await overpass(fix.coords.latitude,fix.coords.longitude);
+    streets=prepare(js,fix.coords.latitude,fix.coords.longitude);
+    mainName=null;render();
+  }catch(e){
+    $('#err').textContent=e.message;
+    $('#radio').textContent=fix?'Posición obtenida, faltan las calles':'Sin ubicación';$('#radioSub').textContent='';
   }
-  for (const it of items) {
-    const k = now < it.start ? 'pending' : now < it.end ? 'active' : 'done';
-    if (it.k === k) continue;
-    it.k = k;
-    it.badge.dataset.s = k;
-    it.badge.textContent = LABEL[k];
-    if (k === 'active') it.li.setAttribute('aria-current', 'step'); else it.li.removeAttribute('aria-current');
+  btn.disabled=false;btn.textContent='Actualizar';
+}
+$('#go').onclick=locate;
+
+function copy(t,ok){
+  const done=()=>{ok.textContent='Copiado';setTimeout(()=>ok.textContent='',2500)};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done,()=>fb());
+  else fb();
+  function fb(){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+}
+$('#copyLoc').onclick=()=>{if(lugarTxt)copy(lugarTxt,$('#err')),$('#err').style.color='var(--ok)'};
+$('#toMsg').onclick=()=>{if(lugarTxt){$('#lugar').value=lugarTxt;build();tab(2)}};
+$('#insLoc').onclick=()=>{if(lugarTxt){$('#lugar').value=lugarTxt;build()}else{tab(1);locate()}};
+
+/* ---------- mensaje ---------- */
+const FIX=['urd','pat','mov','cal','per'];
+FIX.forEach(id=>{const v=store.get('f_'+id);if(v!==null)$('#'+id).value=v});
+function title(){const t=$('#tipo').value;return t==='otro'?($('#otro').value||'PARTE').toUpperCase():t}
+function build(){
+  FIX.forEach(id=>store.set('f_'+id,$('#'+id).value));
+  const t=$('#tipo').value;
+  $('#otroW').hidden=t!=='otro';
+  $('#xPersona').hidden=t!=='CONTROL DE PERSONA';
+  $('#xVeh').hidden=t!=='CONTROL VEHICULAR';
+  $('#novTxt').hidden=$('#nov').value!=='con';
+  let lugar=$('#lugar').value.trim();
+  if(t==='CONTROL DE PERSONA'){
+    const n=$('#pNom').value.trim(),e=$('#pEdad').value.trim(),d=$('#pDni').value.trim(),dom=$('#pDom').value.trim();
+    if(n||d)lugar+=' persona controlada '+n+(e?' ('+e+')':'')+(d?' DNI '+d:'')+(dom?' s/c '+dom:'');
   }
-  if (state === 'live') paintLive(now);
+  if(t==='CONTROL VEHICULAR'){
+    const d=$('#vDom').value.trim(),s=$('#vDes').value.trim(),c=$('#vCon').value.trim();
+    if(d||s)lugar+=' vehículo controlado'+(d?' dominio '+d.toUpperCase():'')+(s?' '+s:'')+(c?', conductor '+c:'');
+  }
+  const per=$('#per').value.split('\n').map(x=>x.trim()).filter(Boolean).join('\n');
+  const mov=$('#mov').value.trim(),cal=$('#cal').value.trim();
+  const fin=$('#nov').value==='sin'?'*SIN NOVEDAD*':'*NOVEDAD:* '+$('#novTxt').value.trim();
+  const m=['*'+$('#urd').value.trim()+'*','*'+$('#pat').value.trim()+'*','','*'+title()+'*','',
+    '*MOVIL:* '+mov+(cal?' *_'+cal.toUpperCase()+'_*':''),'','*PERSONAL:* ',per,'','*LUGAR:* '+lugar.trim(),'',fin].join('\n');
+  $('#out').textContent=m;return m;
 }
-
-function tick() {
-  clearTimeout(timer);
-  const now = Date.now();
-  render(now);
-  if (state !== 'ended') timer = setTimeout(tick, 1000 - now % 1000 + 10);
-}
-
-document.addEventListener('visibilitychange', () => { if (!document.hidden && state !== 'ended') tick(); });
-dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-$('#replay').addEventListener('click', () => { if (typeof dlg.showModal === 'function' && !dlg.open) dlg.showModal(); });
-dlg.addEventListener('close', () => { try { sessionStorage.setItem('modalClosed', 'true'); } catch (e) {} });
-tick();
-})();
+document.querySelectorAll('#s2 input,#s2 select,#s2 textarea').forEach(e=>{e.addEventListener('input',build);e.addEventListener('change',build)});
+$('#copyMsg').onclick=()=>copy(build(),$('#msgOk'));
+$('#wa').onclick=()=>{window.open('https://wa.me/?text='+encodeURIComponent(build()),'_blank')};
+build();
 </script>
 </body>
 </html>
