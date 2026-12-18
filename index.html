@@ -189,38 +189,65 @@ function prepare(js,lat,lon){
     if(e.type==='node')nodes[e.id]={x:(e.lon-lon)*111320*k,y:(e.lat-lat)*110540};
     else if(e.type==='way'&&e.tags&&e.tags.name)ways.push({name:e.tags.name,n:e.nodes});
   }
-  const byNode={};
-  for(const w of ways)for(const id of w.n){(byNode[id]=byNode[id]||new Set()).add(w.name)}
-  const near={};
+  const byNode={},near={};
   for(const w of ways){
-    for(let i=0;i<w.n.length-1;i++){
-      const a=nodes[w.n[i]],b=nodes[w.n[i+1]];if(!a||!b)continue;
-      const dx=b.x-a.x,dy=b.y-a.y,l2=dx*dx+dy*dy;
+    w.p=w.n.map(id=>nodes[id]).filter(Boolean);
+    for(const id of w.n){(byNode[id]=byNode[id]||new Set()).add(w.name)}
+    for(let i=0;i<w.p.length-1;i++){
+      const a=w.p[i],b=w.p[i+1],dx=b.x-a.x,dy=b.y-a.y,l2=dx*dx+dy*dy;
       let t=l2?-(a.x*dx+a.y*dy)/l2:0;t=Math.max(0,Math.min(1,t));
       const d=Math.hypot(a.x+t*dx,a.y+t*dy);
       if(!near[w.name]||d<near[w.name].d)near[w.name]={d,dx,dy};
     }
   }
-  return {nodes,byNode,near};
+  const st={nodes,byNode,near,ways};
+  st.cross=allCross(st);
+  return st;
+}
+function segX(p1,p2,p3,p4){
+  const d=(p2.x-p1.x)*(p4.y-p3.y)-(p2.y-p1.y)*(p4.x-p3.x);
+  if(!d)return null;
+  const t=((p3.x-p1.x)*(p4.y-p3.y)-(p3.y-p1.y)*(p4.x-p3.x))/d;
+  const u=((p3.x-p1.x)*(p2.y-p1.y)-(p3.y-p1.y)*(p2.x-p1.x))/d;
+  if(t<0||t>1||u<0||u>1)return null;
+  return {x:p1.x+t*(p2.x-p1.x),y:p1.y+t*(p2.y-p1.y)};
+}
+function allCross(st){
+  const {nodes,byNode,ways}=st,c=[];
+  for(const id in byNode){const s=byNode[id];if(s.size>=2&&nodes[id])c.push({x:nodes[id].x,y:nodes[id].y,names:new Set(s)})}
+  for(let i=0;i<ways.length;i++)for(let j=i+1;j<ways.length;j++){
+    const A=ways[i],B=ways[j];if(A.name===B.name)continue;
+    for(let a=0;a<A.p.length-1;a++)for(let b=0;b<B.p.length-1;b++){
+      const q=segX(A.p[a],A.p[a+1],B.p[b],B.p[b+1]);
+      if(q)c.push({x:q.x,y:q.y,names:new Set([A.name,B.name])});
+    }
+  }
+  const out=[];
+  for(const p of c){
+    const m=out.find(o=>Math.hypot(o.x-p.x,o.y-p.y)<12);
+    if(m)p.names.forEach(n=>m.names.add(n));else out.push({x:p.x,y:p.y,names:new Set(p.names)});
+  }
+  out.forEach(o=>o.d=Math.hypot(o.x,o.y));
+  return out.sort((a,b)=>a.d-b.d);
 }
 function describe(name){
-  const {nodes,byNode,near}=streets,m=near[name];
+  const {near,cross}=streets,m=near[name];
   const L=Math.hypot(m.dx,m.dy)||1,ux=m.dx/L,uy=m.dy/L;
-  let pos=null,neg=null;
-  for(const id in byNode){
-    const s=byNode[id];if(!s.has(name)||s.size<2||!nodes[id])continue;
-    const nd=nodes[id],d=Math.hypot(nd.x,nd.y);
-    const cross=[...s].filter(x=>x!==name);
-    const o={d,cross};
-    if(nd.x*ux+nd.y*uy>=0){if(!pos||d<pos.d)pos=o}else{if(!neg||d<neg.d)neg=o}
+  let pos=null,neg=null;const mine=[];
+  for(const o of cross){
+    if(!o.names.has(name)||o.names.size<2)continue;
+    const r={d:o.d,cross:[...o.names].filter(x=>x!==name)};
+    mine.push(r);
+    if(o.x*ux+o.y*uy>=0){if(!pos)pos=r}else{if(!neg)neg=r}
   }
   const cs=o=>o.cross.join(' / ');
   let txt,sub='';
-  const nearest=[pos,neg].filter(Boolean).sort((a,b)=>a.d-b.d)[0];
+  const nearest=mine[0];
   if(nearest&&nearest.d<=20){txt=name+' y '+cs(nearest);sub='En la esquina'}
   else if(pos&&neg){txt=name+' entre '+cs(neg)+' y '+cs(pos);sub='A '+Math.round(neg.d)+' m de '+cs(neg)+' y '+Math.round(pos.d)+' m de '+cs(pos)}
+  else if(mine.length>=2){txt=name+', cerca de '+cs(mine[0])+' y '+cs(mine[1]);sub='A '+Math.round(mine[0].d)+' m de '+cs(mine[0])+' y '+Math.round(mine[1].d)+' m de '+cs(mine[1])}
   else if(nearest){txt=name+', cerca de '+cs(nearest);sub='A '+Math.round(nearest.d)+' m de '+cs(nearest)}
-  else{txt=name;sub='No se encontraron esquinas cercanas'}
+  else{txt=name;sub='No se encontraron esquinas sobre esta calle. Tocá otra calle cercana.'}
   return {txt,sub,pos,neg};
 }
 function render(){
@@ -238,8 +265,8 @@ function render(){
     b.onclick=()=>{mainName=n;render()};
     $('#chips').appendChild(b);
   });
-  const show=o=>o?o.cross.join(' / ')+' ('+Math.round(o.d)+' m)':'sin datos';
-  $('#inter').textContent='Esquinas sobre '+mainName+': '+show(r.neg)+' · '+show(r.pos);
+  const top=streets.cross.slice(0,5).map(o=>[...o.names].join(' y ')+' ('+Math.round(o.d)+' m)');
+  $('#inter').textContent='Esquinas más cercanas: '+(top.length?top.join(' · '):'ninguna encontrada')+'. Calles detectadas: '+names.length+'.';
 }
 async function locate(){
   const btn=$('#go');btn.disabled=true;btn.textContent='Buscando GPS…';
